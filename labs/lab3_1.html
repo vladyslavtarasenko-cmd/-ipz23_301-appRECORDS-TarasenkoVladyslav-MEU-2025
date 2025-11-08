@@ -1,0 +1,301 @@
+
+<section id="Тема Мета Місце розташування сайту, звіту ">
+  <h2>Тема та мета роботи</h2>
+  <p><b>Тема:</b> ФУНКЦІОНАЛЬНЕ ЗАСТОСУВАННЯ JAVASCRIPT У HTML-ДОКУМЕНТІ. 
+ВИКОРИСТАННЯ МАСИВІВ У JS-СЦЕНАРІЯХ. РЕАЛІЗАЦІЯ ПРОГРАМ ЗАСОВАМИ МОВИ JAVASCRIPT
+</p>
+  <p><b>Мета:</b> придбати практичні навички роботи з конструкціями мови JS, масивами та фугкціями у js-сценаріях.  Реалізація програм засовами мови JAVASCRIPT </p>
+  <p><b>Місце розташування: звіту</b> <a href="https://github.com/vladyslavtarasenko-cmd/-ipz23_301-appINDEPENDENT--Tarasenko-Vladyslav--MEU-2025" target="_blank">GitHub</a></p>
+  <p><b>Місце розташування: сайту</b> <a href="https://vladyslavtarasenko-cmd.github.io/-ipz23_301-appWEB--Tarasenko-Vladyslav--MEU-2025/" target="_blank">Gamezone</a></p>
+</section>
+
+
+
+
+
+
+
+
+
+<section id="ЗАВДАННЯ №1 ">
+  <h2><b>Завдання №1</b><pre>Станція з продажу ремонтних дроїдів.</pre>
+
+<pre>Оголоси функцію makeTransaction, яка очікує два параметри, значення яких будуть задаватися під час її виклику: • quantity— перший параметр, число, що містить кількість замовлених дроїдів • pricePerDroid — другий параметр, число, що містить вартість одного дроїда</pre>
+
+<pre>Напиши  код функції так, щоб вона повертала рядок з повідомленням про покупку ремонтних дроїдів: "You ordered <quantity> droids worth <totalPrice> credits!", де:</pre>
+ • <quantity> — це кількість замовлених дроїдів 
+• <totalPrice> — це загальна вартість замовлення, тобто вартість усіх замовлених дроїдів
+</h2>
+  <p>
+
+    <pre><code>
+function makeTransaction(quantity, pricePerDroid) {
+  const totalPrice = quantity * pricePerDroid; // множимо кількість на ціну
+  return `You ordered ${quantity} droids worth ${totalPrice} credits!`; // повертаємо рядок
+}
+
+console.log(makeTransaction(5, 1000));
+</code></pre>
+<img src="images/результат1.jpg" alt="результат виконання кода">
+</p>
+</section>
+
+
+
+
+
+
+
+
+<section id="ЗАВДАННЯ №2 ">
+  <h2><b>Завдання №2</b></h2>
+  
+<pre>  Функц  ія checkForSpam(message) приймає рядок (параметр message), перевіряє його на вміст заборонених слів spam і sale, і повертає результат перевірки.</pre> 
+<pre> Слова в рядку параметра message можуть бути в довільному регістрі, наприклад SPAM або sAlE.</pre>
+
+ <pre> Доповни код функції таким чином, що:
+•	Якщо знайдено заборонене слово (spam або sale), то функція повертає буль true
+•	Якщо в рядку відсутні заборонені слова, функція повертає буль false
+
+ </pre>
+  function checkForSpam(message) {
+  // Переводимо текст у нижній регістр
+  const lowerMessage = message.toLowerCase();
+
+  // Перевіряємо наявність заборонених слів
+  if (lowerMessage.includes('spam') || lowerMessage.includes('sale')) {
+    return true;  // якщо є — повертаємо true
+  } else {
+    return false; // якщо немає — повертаємо false
+  }
+}
+
+//  Перевіримо роботу функції:
+console.log(checkForSpam("Get best SALE offer now!")); // 👉 true
+console.log(checkForSpam("This is a normal message")); // 👉 false
+console.log(checkForSpam("Warning: SPAM detected!"));  // 👉 true
+console.log(checkForSpam("Buy our new product"));      // 👉 false
+
+<img src="images/другий_результат.jpg" alt="результат 2"> 
+</section>
+
+
+
+
+
+
+
+
+
+
+<section id="ЗАВДАННЯ №3 ">
+  <h2><b>Завдання №3</b> </h2>
+  <p>
+<pre> Напиши функцію filterArray(numbers, value), яка приймає масив чисел (numbers) та значення (value) як параметри.
+ Функція повинна повертати новий масив лише тих чисел із масиву numbers, які більші за значення value. Усередині функції:</pre>
+
+   <pre>• Створи порожній масив, у який будеш додавати підходящі числа.</pre>
+   <pre>• Використай цикл для ітерації кожного елемента масиву numbers.</pre>
+   <pre>• Використовуй умовний оператор if усередині циклу для перевірки кожного елемента и додавання до свого масиву.</pre>
+
+    <pre>Поверни свій новий масив з підходящими числами як результат.</pre>
+
+  </p>
+  function filterArray(numbers, value) {
+  const filteredNumbers = []; // створюємо порожній масив
+
+  for (let i = 0; i < numbers.length; i++) { // перебираємо всі елементи
+    if (numbers[i] > value) { // якщо число більше за value
+      filteredNumbers.push(numbers[i]); // додаємо його у новий масив
+    }
+  }
+
+  return filteredNumbers; // повертаємо результат
+}
+
+//  Перевіримо роботу функції:
+console.log(filterArray([1, 5, 10, 20], 8));  // 👉 [10, 20]
+console.log(filterArray([3, 7, 2, 9, 12], 6)); // 👉 [7, 9, 12]
+console.log(filterArray([1, 2, 3], 10)); // 👉 []
+  <p>
+<img src="images/результат3.jpg" alt="3 результат">
+</p>
+</section>
+
+
+
+
+
+
+
+<section id="ЗАВДАННЯ №4 ">
+  <h2><b>Завдання №4</b></h2>
+  <p>
+    1.Заданий масив цілих чисел. Побудувати новий масив, в якому спочатку стоять числа, що діляться на 2, потім ті, що діляться на 2 та 3, потім на 3.
+     Надрукувати вхідний та вихідний масиви. Застосувати функції
+</p>
+<pre>2.Упорядкувати масив у порядку зростання.(метод Швидкого сортування)Надрукувати вхідний та вихідний масив. Застосувати функції<pre>
+
+</p>
+ <p>
+Є якийсь масив, наприклад: const numbers = [2, 3, 4, 6, 9, 12, 15, 18];
+
+Нам потрібно створити новий масив за певними правилами:
+
+Спочатку всі числа, які діляться тільки на 2 (тобто x % 2 === 0, але не на 3);
+
+Потім числа, які діляться і на 2, і на 3 (тобто x % 2 === 0 && x % 3 === 0);
+
+Потім числа, які діляться тільки на 3 (тобто x % 3 === 0, але не на 2);
+
+Вивести вхідний і новий масиви в консоль.
+</p>
+<p>
+function sortByDivisibility(numbers) {
+  const divBy2 = [];
+  const divBy2And3 = [];
+  const divBy3 = [];
+
+  for (let i = 0; i < numbers.length; i++) {
+    const num = numbers[i];
+
+    if (num % 2 === 0 && num % 3 === 0) {
+      divBy2And3.push(num);
+    } else if (num % 2 === 0) {
+      divBy2.push(num);
+    } else if (num % 3 === 0) {
+      divBy3.push(num);
+    }
+  }
+
+  return [...divBy2, ...divBy2And3, ...divBy3]; // об'єднуємо три масиви
+}
+
+//  Перевіримо
+const numbers = [2, 3, 4, 6, 9, 12, 15, 18];
+console.log("Вхідний масив:", numbers);
+console.log("Новий масив:", sortByDivisibility(numbers));
+</p>
+<img src="images/результат4.jpg" alt="результат4">
+</p>
+
+
+<pre>2.Упорядкувати масив у порядку зростання.(метод Швидкого сортування)Надрукувати вхідний та вихідний масив. Застосувати функції</pre>
+<p>
+  function quickSort(arr) {
+  if (arr.length <= 1) {
+    return arr; // якщо масив з 1 елемента — вже відсортований
+  }
+
+  const pivot = arr[arr.length - 1]; // опорний елемент — останній
+  const left = [];
+  const right = [];
+
+  for (let i = 0; i < arr.length - 1; i++) {
+    if (arr[i] < pivot) {
+      left.push(arr[i]);
+    } else {
+      right.push(arr[i]);
+    }
+  }
+
+  return [...quickSort(left), pivot, ...quickSort(right)];
+}
+
+//  Перевіримо:
+const numbers = [5, 2, 9, 1, 7, 6];
+console.log("Вхідний масив:", numbers);
+console.log("Відсортований масив:", quickSort(numbers));
+
+<img src="images/результат 5.jpg" alt="результат 5">
+</p>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section id="ЗАВДАННЯ №5">
+  <h2><b>Завдання №5</b></h2>
+
+  <table border="1">
+    <tr><td>Назва завдання</td><td>Примітки</td></tr>
+    <tr>
+      <th>Візуальний елемент «Підказка при уведенні»</th>
+      <th>Надати можливість виведення підказки при наборі тексту у елемент уведення «текстове поле». Передбачити можливість створення списку слів-підказок.</th>
+    </tr>
+  </table>
+
+  <pre>
+&lt;!DOCTYPE html&gt;
+&lt;html lang="uk"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Підказка при введенні&lt;/title&gt;
+  &lt;style&gt;
+    input {
+      width: 250px;
+      padding: 8px;
+      font-size: 16px;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h2&gt;Підказка при введенні&lt;/h2&gt;
+
+  &lt;!-- Поле вводу з підказками --&gt;
+  &lt;input type="text" id="myInput" list="suggestions" placeholder="Введіть слово..."&gt;
+
+  &lt;!-- Список можливих підказок --&gt;
+  &lt;datalist id="suggestions"&gt;
+    &lt;option value="apple"&gt;
+    &lt;option value="banana"&gt;
+    &lt;option value="orange"&gt;
+    &lt;option value="grape"&gt;
+    &lt;option value="melon"&gt;
+  &lt;/datalist&gt;
+
+  &lt;script&gt;
+    // Якщо хочеш створювати підказки через JavaScript:
+    const words = ["apple", "banana", "orange", "grape", "melon", "mango"];
+    const datalist = document.getElementById("suggestions");
+
+    // Очищаємо старі підказки та додаємо нові
+    datalist.innerHTML = "";
+    words.forEach(word =&gt; {
+      const option = document.createElement("option");
+      option.value = word;
+      datalist.appendChild(option);
+    });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+
+<img src="images/результат6.jpg" alt="результат 6">
+
+  </pre>
+</section>
+
+<section id="concl">
+  <h2>Висновки</h2>
+  <p>у цій лабораторній я набув навички роботи з конструкціями мови JS, масивами та фугкціями у js-сценаріях.  Реалізація програм засовами мови JAVASCRIPT</p>
+</section>

@@ -1,0 +1,275 @@
+<section id="Тема Мета Місце розташування сайту, звіту ">
+  <h2>Тема та мета роботи</h2>
+  <p><b>Тема:</b> ОБ'ЄКТ. МЕТОДИ ОБ'ЄКТА. МАСИВ ОБ'ЄКТІВ. ДЕСТРУКТУРИЗАЦІЯ ОБ'ЄКТІВ. CALLBACK. СТРІЛОЧНІ ФУНКЦІЇ. СТРІЛОЧНІ ФУНКЦІЇ ЯК КОЛБЕКИ.
+</p>
+  <p><b>Мета:</b> придбати практичні навички роботи з об'єктами. Методи об'єкта.. Callback. Стрілочні функції. Стрілочні функції як колбеки.
+    Реалізація програм засовами мови JAVASCRIPT.
+ </p>
+  <p><b>Місце розташування: звіту</b> <a href="https://github.com/vladyslavtarasenko-cmd/-ipz23_301-appINDEPENDENT--Tarasenko-Vladyslav--MEU-2025" target="_blank">GitHub</a></p>
+</section>
+
+
+
+
+
+<section id="ЗАВДАННЯ №1 ">
+  <h2><b>Завдання №1</b></h2>
+  
+<pre>Напишіть наступні функції:
+createProduct(obj, callback) - приймає об'єкт товару без id, а також коллбек.
+ Функція створює об'єкт товару, додаючи йому унікальний ідентифікатор у властивість id та викликає коллбек передаючи йому створений об'єкт.</pre> 
+ <pre>
+  function createProduct(obj, callback) {
+  const product = { ...obj, id: Date.now() }; // додаємо id
+  callback(product); // викликаємо колбек з готовим товаром
+}
+
+function logProduct(product) {
+  console.log(product);
+}
+
+function logTotalPrice(product) {
+  console.log(product.price * product.quantity);
+}
+
+createProduct({ name: "Ноутбук", price: 20000, quantity: 3 }, logProduct);
+createProduct({ name: "Монітор", price: 8000, quantity: 2 }, logTotalPrice);
+
+ </pre>
+  
+
+<img src="images/результ1.1.jpg" alt="результат 1.1"> 
+</section>
+
+
+
+
+
+<section id="ЗАВДАННЯ №3 ">
+  <h2><b>Завдання №3</b></h2>
+  
+<pre>З об'єкту medicines потрібно отримати масив   в якому будуть лише назви препаратів.
+
+З масиву  потрібно прибрати медикаменти , в яких строк зберігання  уже пройшов . У новому масиві відсортувати медикаменти  у хронологічному порядку.
+  Результат вивести у консоль.
+Застосувати стрілочні функції
+
+const medicines = {
+    Агалгін: new Date("2022-05-01"),
+    Ношпа: new Date("2025-07-02"),
+    Альфахолін: new Date("2024-12-21"),
+    Аспірин: new Date("2022-08-15"),
+    Аспаркам: new Date("2024-04-18"),
+   };
+</pre> 
+ <pre>
+  const medicines = {
+  Агалгін: new Date("2022-05-01"),
+  Ношпа: new Date("2025-07-02"),
+  Альфахолін: new Date("2024-12-21"),
+  Аспірин: new Date("2022-08-15"),
+  Аспаркам: new Date("2024-04-18"),
+};
+
+const result = Object.keys(medicines) // 1. отримуємо назви
+  .filter(name => medicines[name] > new Date()) // 2. прибираємо прострочені
+  .sort((a, b) => medicines[a] - medicines[b]); // 3. сортуємо по даті
+
+console.log(result);
+ </pre>
+<img src="images/результ2.3.jpg" alt="результат 2.3"> 
+</section>
+
+
+
+
+
+<section id="ЗАВДАННЯ №5 ">
+  <h2><b>Завдання №5</b></h2>
+  
+<pre>Напишіть функцію, яка приймає массив об'єктів і повертає новий массив Зробіть знижку 20 % на всі фрукти у масиві
+Надайте ід для кожного продукту 
+
+  const fruits = [
+  { name: "apple", price: 200 },
+  { name: "orange", price: 300 },
+  { name: "grapes", price: 750 },
+];
+</pre> 
+ <pre>
+  const fruits = [
+  { name: "apple", price: 200 },
+  { name: "orange", price: 300 },
+  { name: "grapes", price: 750 },
+];
+
+const makeDiscount = (arr) => {
+  return arr.map((fruit, index) => ({
+    ...fruit, // копіюємо старі дані
+    price: fruit.price * 0.8, // робимо знижку 20%
+    id: index + 1, // додаємо id (можна і Date.now()
+  }));
+};
+
+const newFruits = makeDiscount(fruits);
+console.log(newFruits);
+ </pre>
+  
+
+<img src="images/результ3.5.jpg" alt="результат 3.5"> 
+</section>
+
+
+
+
+<section id="ЗАВДАННЯ №7 ">
+  <h2><b>Завдання №7</b></h2>
+<pre>Напиши клас Client який створює об'єкт
+ з властивостями login email
+ Оголоси приватні властивості #login #email,
+доступ до яких зроби через геттер та сеттер login email
+</pre> 
+ <pre>
+  class Client {
+  // приватні властивості
+  #login;
+  #email;
+
+  // конструктор, щоб задати початкові значення
+  constructor(login, email) {
+    this.#login = login;
+    this.#email = email;
+  }
+
+  // геттер для login — щоб отримати значення
+  get login() {
+    return this.#login;
+  }
+
+  // сеттер для login — щоб змінити значення
+  set login(newLogin) {
+    this.#login = newLogin;
+  }
+
+  // геттер для email
+  get email() {
+    return this.#email;
+  }
+
+  // сеттер для email
+  set email(newEmail) {
+    this.#email = newEmail;
+  }
+}
+ </pre>
+  <pre>
+    const client = new Client("Vlad123", "vlad@example.com");
+
+console.log(client.login); // 👉 "Vlad123"
+console.log(client.email); // 👉 "vlad@example.com"
+
+client.login = "NewVlad"; // змінюємо логін
+console.log(client.login); // 👉 "NewVlad"
+  </pre>
+
+<img src="images/результ4.7.jpg" alt="результат 4.7"> 
+</section>
+
+
+
+
+
+
+
+
+<section id="ЗАВДАННЯ №9 ">
+  <h2><b>Завдання №9</b></h2>
+  
+<pre>Поверніть об'єкт, в якому вказано кількість тегів.
+Очікуваний результат {js: 3, nodejs: 3, html: 2, css: 2, react: 2}
+
+ const tweets = [
+    { id: "000", likes: 5, tags: ["js", "nodejs"] },
+    { id: "001", likes: 2, tags: ["html", "css"] },
+    { id: "002", likes: 17, tags: ["html", "js", "nodejs"] },
+    { id: "003", likes: 8, tags: ["css", "react"] },
+    { id: "004", likes: 0, tags: ["js", "nodejs", "react"] },
+    ];
+
+</pre> 
+ <pre>
+  const tweets = [
+  { id: "000", likes: 5, tags: ["js", "nodejs"] },
+  { id: "001", likes: 2, tags: ["html", "css"] },
+  { id: "002", likes: 17, tags: ["html", "js", "nodejs"] },
+  { id: "003", likes: 8, tags: ["css", "react"] },
+  { id: "004", likes: 0, tags: ["js", "nodejs", "react"] },
+];
+
+const allTags = tweets.flatMap(tweet => tweet.tags);
+
+const tagCount = allTags.reduce((acc, tag) => {
+  acc[tag] = (acc[tag] || 0) + 1;
+  return acc;
+}, {});
+
+console.log(tagCount);
+
+ </pre>
+  
+
+<img src="images/результ5.9.jpg" alt="результат 5.9"> 
+</section>
+
+
+
+
+<section id="ЗАВДАННЯ №10 ">
+  <h2><b>Завдання №10</b></h2>
+  
+<pre>
+Напишіть функцію checkBrackets(str) яка приймає рядок жс коду (someFn)  і перевіряє правильність закриття дужок () {} []
+  Якщо рядок містить коректний код функція повертає true.
+  В іншому випадку повертає false
+
+
+</pre> 
+ <pre>
+  function checkBrackets(str) {
+  const stack = []; // тут зберігаються відкриті дужки
+  const pairs = {
+    ")": "(",
+    "}": "{",
+    "]": "["
+  };
+
+  for (let char of str) {
+    if ("({[".includes(char)) {
+      stack.push(char); // якщо відкрита дужка — додаємо в стек
+    } else if (")}]".includes(char)) {
+      const last = stack.pop(); // дістаємо останню відкриту
+      if (last !== pairs[char]) {
+        return false; // якщо не збігається — код некоректний
+      }
+    }
+  }
+
+  return stack.length === 0; // якщо стек порожній — усе правильно
+}
+ </pre>
+  <pre>
+  console.log(checkBrackets("({[]})")); // true
+console.log(checkBrackets("([)]"));   // false
+console.log(checkBrackets("(()"));    // false
+console.log(checkBrackets("function(x) { return [x]; }")); // true
+  </pre>
+
+<img src="images/результ6.10.jpg" alt="результат 6.10"> 
+</section>
+
+
+<section id="concl">
+  <h2>Висновки</h2>
+  <p>У цій лабораторній я набув навички роботи з об'єктами. Методи об'єкта.. Callback. Стрілочні функції. Стрілочні функції як колбеки. Реалізація програм засовами мови JAVASCRIPT.
+</p>
+</section>
